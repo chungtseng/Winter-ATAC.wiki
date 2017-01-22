@@ -42,4 +42,11 @@
 ### Then align FASTQ format against the index 
 `[czf9697@quser11 ATACseq_data_011317]$ bowtie2 -x /home/czf9697/Winter_rotation/rawdata/reference/hg19 -1 1a-SScReg-1873-ficol-Ad2-10_S10_L001_R1_001.fastq -2 1a-SScReg-1873-ficol-Ad2-10_S10_L001_R2_001.fastq > 1a.sam`
 
-## 3. Using HOMER for motif discovery and sequencing analysis 
+## 3. Using HOMER for motif discovery and sequencing analysis
+1. Download HOMER   
+`[czf9697@quser12 ATACseq_data_011317]$ wget http://homer.salk.edu/homer/configureHomer.pl`  
+`# install HOMER  `  
+`[czf9697@quser12 Homer]$ perl configureHomer.pl -install`
+`# Downloading Homer Pacakages `  
+`[czf9697@quser12 Homer]$ perl configureHomer.pl -install hg19`  
+
