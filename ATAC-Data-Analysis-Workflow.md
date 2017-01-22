@@ -42,6 +42,9 @@
 ### Then align FASTQ format against the index 
 `[czf9697@quser11 ATACseq_data_011317]$ bowtie2 -x /home/czf9697/Winter_rotation/rawdata/reference/hg19 -1 1a-SScReg-1873-ficol-Ad2-10_S10_L001_R1_001.fastq -2 1a-SScReg-1873-ficol-Ad2-10_S10_L001_R2_001.fastq > 1a.sam`
 
+Jason Buenrostro's paper recommends to use parameters -x2000 and -m1 to ensure that fragments up to 2 kb were allowed to align and the only unique alignment reads were collected(-m1). However the our sequences are 50 bp the maximum length. 
+
+
 ## 3. Using HOMER for motif discovery and sequencing analysis
 1. Download HOMER   
 `[czf9697@quser12 ATACseq_data_011317]$ wget http://homer.salk.edu/homer/configureHomer.pl`  
@@ -49,4 +52,10 @@
 `[czf9697@quser12 Homer]$ perl configureHomer.pl -install`
 `# Downloading Homer Pacakages `  
 `[czf9697@quser12 Homer]$ perl configureHomer.pl -install hg19`  
+
+2. Create "Tag Directory" using HOMER   
+The make-directory basically parse through the alignment files and splits the tags into separate files based on their chromosome.  
+`[czf9697@quser12 ATACseq_data_011317]$ /home/czf9697/Winter_rotation/rawdata/ATACseq_data_011317/Homer/bin/makeTagDirectory ATAC_Tag_Directory *.sam `  
+
+
 
