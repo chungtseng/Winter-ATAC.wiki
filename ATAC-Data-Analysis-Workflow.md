@@ -23,5 +23,23 @@
 
 ### Quality Control Result 
 
-## 2. RNA sequence Alignment
+## 2. ATAC sequence Alignment
+1. Bowtie2 Aligner [Bowtie2-Manual](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml)
+### First Build a index from a known reference  
+    1. How to select a human reference genome: unmasked reference genome is recommended against masked reference genome in [Here](http://homer.salk.edu/homer/basicTutorial/mapping.html). Masked means the repetitive regions are hidden away(turned into N's) and this causes loss of information and may lead to the erroneous mapping. This filtering is recommended after alignment
+    2. Download FASTA files for the unmasked genome of human from UCSC, concatenate FASTA files into a single file   
+`wget --timestamping 'ftp://hgdownload.cse.ucsc.edu/goldenPath/hg19/chromosomes/*'` 
+ 
+     Remove the "_random.fa" chromosomes, these often contain part of the canonical chromosomes in addition to regions that       cannot be placed in assembly. The problem with these regions is that the part shared with the canonical chromosomes will be present twice, making it difficult to map the reads to a unique location; The chr*_random sequences are unplaced sequence on those reference chromosomes.The chrUn_* sequences are unlocalized sequences where the corresponding reference chromosome has not been determined. In order to keep it simple, I will only use chromosome 1-22, X, Y and M to build my own reference genome.    
+`[czf9697@quser11 reference]$ rm -r *_random*`  
+`[czf9697@quser11 reference]$ rm -r *chrUn_*.fa`  
+`[czf9697@quser11 reference]$ rm -r *_hap*.fa  `  
+`[czf9697@quser11 reference]$ cat *.fa > ref_genome.fa`
+
+    3. From directory containing the reference_genome file, build the index for reference genome  
+    `[czf9697@quser11 reference]$ module load bowtie2/2.2.6  `  
+    `[czf9697@quser11 reference]$ bowtie2-build ref_genome.fa hg19`
+
+
+### Then align FASTQ format against the index 
  
