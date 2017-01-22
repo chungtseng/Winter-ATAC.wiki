@@ -42,7 +42,9 @@
 ### Then align FASTQ format against the index 
 `[czf9697@quser11 ATACseq_data_011317]$ bowtie2 -x /home/czf9697/Winter_rotation/rawdata/reference/hg19 -1 1a-SScReg-1873-ficol-Ad2-10_S10_L001_R1_001.fastq -2 1a-SScReg-1873-ficol-Ad2-10_S10_L001_R2_001.fastq > 1a.sam`
 
-Jason Buenrostro's paper recommends to use parameters -x2000 and -m1 to ensure that fragments up to 2 kb were allowed to align and the only unique alignment reads were collected(-m1). However the our sequences are 50 bp the maximum length. 
+Jason Buenrostro's paper recommends to use parameters -x2000 and -m1 to ensure that fragments up to 2 kb were allowed to align and the only unique alignment reads were collected(-m1). However the our sequences are 50 bp the maximum length.  
+
+In addition, how to extract the alignment summary when the alignment finished. How to extract the alignment summary from the sam files.  
 
 
 ## 3. Using HOMER for motif discovery and sequencing analysis[Reference](http://homer.salk.edu/homer/ngs/tagDir.html)
