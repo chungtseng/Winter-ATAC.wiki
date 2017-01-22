@@ -21,6 +21,7 @@
 `# open the quality control file `
 `dhcp-10-102-159-159:QC_folder chungtseng$ open *.html`
 
-`# Sequence Alignment`
+### Quality Control Result 
+
 ## 2. RNA sequence Alignment
  
