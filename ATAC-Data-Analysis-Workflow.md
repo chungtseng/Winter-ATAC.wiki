@@ -36,10 +36,10 @@
 `[czf9697@quser11 reference]$ rm -r *_hap*.fa  `  
 `[czf9697@quser11 reference]$ cat *.fa > ref_genome.fa`
 
-    3. From directory containing the reference_genome file, build the index for reference genome  
+    3. From directory containing the reference_genome file, build the index for reference genome. It outputs 6 files with .bt2 file extension.   
     `[czf9697@quser11 reference]$ module load bowtie2/2.2.6  `  
-    `[czf9697@quser11 reference]$ bowtie2-build ref_genome.fa hg19`
-
-
+    `[czf9697@quser11 reference]$ bowtie2-build ref_genome.fa hg19`  
 ### Then align FASTQ format against the index 
- 
+`[czf9697@quser11 ATACseq_data_011317]$ bowtie2 -x /home/czf9697/Winter_rotation/rawdata/reference/hg19 -1 1a-SScReg-1873-ficol-Ad2-10_S10_L001_R1_001.fastq -2 1a-SScReg-1873-ficol-Ad2-10_S10_L001_R2_001.fastq > 1a.sam`
+
+## 3. Using HOMER for motif discovery and sequencing analysis 
