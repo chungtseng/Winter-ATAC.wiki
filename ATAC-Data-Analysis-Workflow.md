@@ -45,7 +45,7 @@
 Jason Buenrostro's paper recommends to use parameters -x2000 and -m1 to ensure that fragments up to 2 kb were allowed to align and the only unique alignment reads were collected(-m1). However the our sequences are 50 bp the maximum length. 
 
 
-## 3. Using HOMER for motif discovery and sequencing analysis
+## 3. Using HOMER for motif discovery and sequencing analysis[Reference](http://homer.salk.edu/homer/ngs/tagDir.html)
 1. Download HOMER   
 `[czf9697@quser12 ATACseq_data_011317]$ wget http://homer.salk.edu/homer/configureHomer.pl`  
 `# install HOMER  `  
@@ -54,8 +54,19 @@ Jason Buenrostro's paper recommends to use parameters -x2000 and -m1 to ensure t
 `[czf9697@quser12 Homer]$ perl configureHomer.pl -install hg19`  
 
 2. Create "Tag Directory" using HOMER   
-The make-directory basically parse through the alignment files and splits the tags into separate files based on their chromosome.  
+The make-directory basically parse through the alignment files and splits the tags into separate files based on their chromosome. The tag directories are like sorted bam files. 
 `[czf9697@quser12 ATACseq_data_011317]$ /home/czf9697/Winter_rotation/rawdata/ATACseq_data_011317/Homer/bin/makeTagDirectory ATAC_Tag_Directory *.sam `  
+
+Basic Tag Information:   
+* tagInfo.txt: what I am expecting for these values? Unique Position? Total Tags? peakSize Estimate? tagsPerBP? averageTagsPerPosition, averageTagLength, averageFragmentGCcontent(what does this mean if the value equals to -1).   
+* readLengthDistribution.txt, a histogram of read lengths used for alignment. 99.17% tags have average length of 50 bp.  
+* tagCountDistribution.txt: files containing a histogram of clonal read depth, showing the number of reads per unique position.In this project, the experiment looks ideal, with unique reads instead of same reads over and over.   
+* tagAutocorrection.txt: a distribution of distances between adjacent reads in the genome. ? 
+
+ 
+
+
+ 
 
 
 
