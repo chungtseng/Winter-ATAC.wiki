@@ -30,7 +30,7 @@
     2. Download FASTA files for the unmasked genome of human from UCSC, concatenate FASTA files into a single file   
 `wget --timestamping 'ftp://hgdownload.cse.ucsc.edu/goldenPath/hg19/chromosomes/*'` 
  
-     Remove the "_random.fa" chromosomes, these often contain part of the canonical chromosomes in addition to regions that       cannot be placed in assembly. The problem with these regions is that the part shared with the canonical chromosomes will be present twice, making it difficult to map the reads to a unique location; The chr*_random sequences are unplaced sequence on those reference chromosomes.The chrUn_* sequences are unlocalized sequences where the corresponding reference chromosome has not been determined. In order to keep it simple, I will only use chromosome 1-22, X, Y and M to build my own reference genome.    
+     Remove the "_random.fa" chromosomes, these often contain part of the canonical chromosomes in addition to regions that       cannot be placed in assembly. The problem with these regions is that the part shared with the canonical chromosomes will be present twice, making it difficult to map the reads to a unique location; The chr*_random sequences are unplaced sequence on those reference chromosomes.The chrUn_* sequences are unlocalized sequences where the corresponding reference chromosome has not been determined. In order to keep it simple, I will only use chromosome 1-22, X, Y and M to build my own reference genome. In epigenetic studies, mitochondria DNA can be excluded from the reference genome because first of all   
 `[czf9697@quser11 reference]$ rm -r *_random*`  
 `[czf9697@quser11 reference]$ rm -r *chrUn_*.fa`  
 `[czf9697@quser11 reference]$ rm -r *_hap*.fa  `  
@@ -57,7 +57,10 @@ In addition, how to extract the alignment summary when the alignment finished. H
 
 2. Create "Tag Directory" using HOMER   
 The make-directory basically parse through the alignment files and splits the tags into separate files based on their chromosome. The tag directories are like sorted bam files. 
-`[czf9697@quser12 ATACseq_data_011317]$ /home/czf9697/Winter_rotation/rawdata/ATACseq_data_011317/Homer/bin/makeTagDirectory ATAC_Tag_Directory *.sam `  
+`[czf9697@quser12 ATACseq_data_011317]$ /home/czf9697/Winter_rotation/rawdata/ATACseq_data_011317/Homer/bin/makeTagDirectory ATAC_Tag_Directory *.sam `    
+
+Usually will run the tag directory for different individuals: for example  
+`[czf9697@quser10 ATACseq_data_011317]$ /home/czf9697/Winter_rotation/rawdata/ATACseq_data_011317/Homer/bin/makeTagDirectory ./tag_dir_separate/1a_tag 1a.sam`  
 
 Basic Tag Information:   
 * tagInfo.txt: what I am expecting for these values? Unique Position? Total Tags? peakSize Estimate? tagsPerBP? averageTagsPerPosition, averageTagLength, averageFragmentGCcontent(what does this mean if the value equals to -1).   
